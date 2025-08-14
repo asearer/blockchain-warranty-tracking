@@ -1,0 +1,232 @@
+{
+  "name": "blockchain-warranty-tracking",
+  "version": "1.0.0",
+  "description": "A comprehensive blockchain-based warranty tracking system with smart contracts, Web3 integration, and AI-powered receipt processing",
+  "main": "index.js",
+  "private": true,
+  "workspaces": [
+    "contracts",
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "install:all": "npm install && npm run install:contracts && npm run install:backend && npm run install:frontend && npm run install:ai",
+    "install:contracts": "cd contracts && npm install",
+    "install:backend": "cd backend && npm install",
+    "install:frontend": "cd frontend && npm install",
+    "install:ai": "cd ai && python3 -m venv venv && source venv/bin/activate && pip install -r requirements.txt && python -m spacy download en_core_web_sm",
+    "build": "npm run build:contracts && npm run build:backend && npm run build:frontend",
+    "build:contracts": "cd contracts && npm run compile",
+    "build:backend": "cd backend && npm run build",
+    "build:frontend": "cd frontend && npm run build",
+    "test": "npm run test:contracts && npm run test:backend && npm run test:frontend",
+    "test:contracts": "cd contracts && npm test",
+    "test:backend": "cd backend && npm test",
+    "test:frontend": "cd frontend && npm test -- --watchAll=false",
+    "test:coverage": "npm run test:contracts && cd backend && npm run test:coverage && cd ../frontend && npm test -- --coverage --watchAll=false",
+    "lint": "npm run lint:contracts && npm run lint:backend && npm run lint:frontend",
+    "lint:contracts": "cd contracts && npm run lint",
+    "lint:backend": "cd backend && npm run lint",
+    "lint:frontend": "cd frontend && npm run lint",
+    "lint:fix": "npm run lint:contracts -- --fix && npm run lint:backend -- --fix && npm run lint:frontend -- --fix",
+    "format": "npm run format:contracts && npm run format:backend && npm run format:frontend",
+    "format:contracts": "cd contracts && npm run format",
+    "format:backend": "cd backend && npm run format",
+    "format:frontend": "cd frontend && npm run format",
+    "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\" \"npm run dev:contracts\"",
+    "dev:contracts": "cd contracts && npm run node",
+    "dev:backend": "cd backend && npm run dev",
+    "dev:frontend": "cd frontend && npm start",
+    "dev:ai": "cd ai && source venv/bin/activate && python receipt_extractor.py --help",
+    "start": "npm run start:backend",
+    "start:backend": "cd backend && npm start",
+    "start:frontend": "cd frontend && npm run build && npx serve -s frontend/build",
+    "deploy": "./scripts/deploy.sh",
+    "deploy:localhost": "./scripts/deploy.sh --network localhost",
+    "deploy:mumbai": "./scripts/deploy.sh --network mumbai --environment staging",
+    "deploy:polygon": "./scripts/deploy.sh --network polygon --environment production",
+    "deploy:sepolia": "./scripts/deploy.sh --network sepolia --environment staging",
+    "clean": "npm run clean:contracts && npm run clean:backend && npm run clean:frontend",
+    "clean:contracts": "cd contracts && npm run clean",
+    "clean:backend": "cd backend && rm -rf build dist",
+    "clean:frontend": "cd frontend && rm -rf build",
+    "clean:all": "npm run clean && rm -rf node_modules && rm -rf contracts/node_modules && rm -rf backend/node_modules && rm -rf frontend/node_modules",
+    "verify:mumbai": "cd contracts && npm run verify:mumbai",
+    "verify:polygon": "cd contracts && npm run verify:polygon",
+    "verify:sepolia": "cd contracts && npm run verify:sepolia",
+    "docs": "npm run docs:contracts && npm run docs:backend && npm run docs:frontend",
+    "docs:contracts": "cd contracts && npm run docs",
+    "docs:backend": "cd backend && npm run docs",
+    "docs:frontend": "cd frontend && npm run docs",
+    "security:audit": "npm audit --recursive",
+    "security:fix": "npm audit fix --force",
+    "analyze": "npm run analyze:frontend",
+    "analyze:frontend": "cd frontend && npm run analyze",
+    "docker:build": "docker build -f infra/Dockerfile -t warranty-chain .",
+    "docker:run": "docker run -p 3000:3000 warranty-chain",
+    "docker:dev": "docker-compose -f infra/docker-compose.yml up --build",
+    "health:check": "curl -f http://localhost:3000/api/health || exit 1",
+    "precommit": "npm run lint && npm run test",
+    "prepare": "husky install",
+    "release": "npm run build && npm run test && git tag -a v$npm_package_version -m 'Release v$npm_package_version'",
+    "postinstall": "echo '🛡️  WarrantyChain dependencies installed successfully!'"
+  },
+  "keywords": [
+    "blockchain",
+    "warranty",
+    "ethereum",
+    "polygon",
+    "smart-contracts",
+    "web3",
+    "dapp",
+    "react",
+    "node.js",
+    "ai",
+    "ocr",
+    "receipt-processing",
+    "decentralized",
+    "crypto",
+    "solidity"
+  ],
+  "author": {
+    "name": "WarrantyChain Team",
+    "email": "support@warrantychain.com",
+    "url": "https://warrantychain.com"
+  },
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/your-org/blockchain-warranty-tracking/issues"
+  },
+  "homepage": "https://github.com/your-org/blockchain-warranty-tracking#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/your-org/blockchain-warranty-tracking.git"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=8.0.0",
+    "python": ">=3.8.0"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "^17.7.1",
+    "@commitlint/config-conventional": "^17.7.0",
+    "concurrently": "^8.2.1",
+    "cross-env": "^7.0.3",
+    "husky": "^8.0.3",
+    "lint-staged": "^14.0.1",
+    "nodemon": "^3.0.1",
+    "npm-run-all": "^4.1.5",
+    "rimraf": "^5.0.1",
+    "serve": "^14.2.1",
+    "wait-on": "^7.0.1"
+  },
+  "dependencies": {},
+  "lint-staged": {
+    "contracts/**/*.sol": [
+      "cd contracts && npm run lint:fix",
+      "cd contracts && npm run format"
+    ],
+    "backend/**/*.{js,ts}": [
+      "cd backend && npm run lint:fix",
+      "cd backend && npm run format"
+    ],
+    "frontend/**/*.{js,jsx,ts,tsx}": [
+      "cd frontend && npm run lint:fix",
+      "cd frontend && npm run format"
+    ],
+    "ai/**/*.py": [
+      "cd ai && source venv/bin/activate && black .",
+      "cd ai && source venv/bin/activate && flake8 ."
+    ],
+    "**/*.md": [
+      "prettier --write"
+    ]
+  },
+  "commitlint": {
+    "extends": [
+      "@commitlint/config-conventional"
+    ],
+    "rules": {
+      "type-enum": [
+        2,
+        "always",
+        [
+          "feat",
+          "fix",
+          "docs",
+          "style",
+          "refactor",
+          "perf",
+          "test",
+          "build",
+          "ci",
+          "chore",
+          "revert",
+          "contract",
+          "frontend",
+          "backend",
+          "ai"
+        ]
+      ],
+      "scope-enum": [
+        2,
+        "always",
+        [
+          "contracts",
+          "backend",
+          "frontend",
+          "ai",
+          "infra",
+          "docs",
+          "security",
+          "deps",
+          "config"
+        ]
+      ]
+    }
+  },
+  "browserslist": {
+    "production": [
+      ">0.2%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 1 chrome version",
+      "last 1 firefox version",
+      "last 1 safari version"
+    ]
+  },
+  "funding": {
+    "type": "opencollective",
+    "url": "https://opencollective.com/warrantychain"
+  },
+  "contributors": [
+    {
+      "name": "Development Team",
+      "email": "dev@warrantychain.com"
+    }
+  ],
+  "config": {
+    "port": 3000,
+    "api_port": 3001,
+    "blockchain_port": 8545
+  },
+  "directories": {
+    "doc": "docs",
+    "test": "test"
+  },
+  "files": [
+    "contracts/",
+    "backend/",
+    "frontend/",
+    "ai/",
+    "scripts/",
+    "infra/",
+    "docs/",
+    "README.md",
+    "ROADMAP.md",
+    "FEATURES.md",
+    "LICENSE"
+  ]
+}

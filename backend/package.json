@@ -1,0 +1,70 @@
+{
+  "name": "warranty-backend",
+  "version": "1.0.0",
+  "description": "Backend API for blockchain warranty tracking system",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "nodemon src/index.js",
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "lint": "eslint src/",
+    "lint:fix": "eslint src/ --fix",
+    "format": "prettier --write src/",
+    "docker:build": "docker build -f ../infra/Dockerfile -t warranty-backend .",
+    "docker:run": "docker run -p 3000:3000 warranty-backend"
+  },
+  "keywords": [
+    "blockchain",
+    "warranty",
+    "ethereum",
+    "polygon",
+    "smart-contracts",
+    "express",
+    "api"
+  ],
+  "author": "Warranty Tracking Team",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "ethers": "^6.8.1",
+    "multer": "^1.4.5",
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "helmet": "^7.0.0",
+    "compression": "^1.7.4",
+    "morgan": "^1.10.0",
+    "express-rate-limit": "^6.10.0",
+    "joi": "^17.10.2",
+    "winston": "^3.10.0",
+    "ipfs-http-client": "^60.0.1",
+    "axios": "^1.5.0",
+    "crypto": "^1.0.1",
+    "fs-extra": "^11.1.1",
+    "express-validator": "^7.0.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1",
+    "jest": "^29.7.0",
+    "supertest": "^6.3.3",
+    "eslint": "^8.49.0",
+    "eslint-config-standard": "^17.1.0",
+    "eslint-plugin-import": "^2.28.1",
+    "eslint-plugin-n": "^16.1.0",
+    "eslint-plugin-promise": "^6.1.1",
+    "prettier": "^3.0.3",
+    "@types/jest": "^29.5.5"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=8.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/your-org/blockchain-warranty-tracking.git"
+  },
+  "bugs": {
+    "url": "https://github.com/your-org/blockchain-warranty-tracking/issues"
+  },
+  "homepage": "https://github.com/your-org/blockchain-warranty-tracking#readme"
+}
