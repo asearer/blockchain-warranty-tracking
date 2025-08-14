@@ -478,28 +478,12 @@ Access comprehensive analytics including:
 - ✅ Opt-in data sharing
 - ✅ GDPR compliance considerations
 
-## 🤝 Contributing
-
-We welcome contributions from the community! Please see our [Contributing Guide](CONTRIBUTING.md) for details.
-
-### Development Workflow
-
-1. Fork the repository
-2. Create a feature branch: `git checkout -b feature/your-feature`
-3. Make changes and test thoroughly
-4. Commit with conventional commit messages
-5. Push to your fork and submit a pull request
-
 ### Code Standards
 
 - **JavaScript/TypeScript**: ESLint + Prettier
 - **Solidity**: Hardhat formatter
 - **Python**: Black + flake8
 - **Documentation**: Clear comments and README updates
-
-## 📜 License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
 ## 🆘 Support
 
@@ -509,13 +493,6 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 - [Smart Contract Documentation](docs/contracts.md)
 - [Frontend Components](docs/frontend.md)
 - [Deployment Guide](docs/deployment.md)
-
-### Community
-
-- **GitHub Issues**: Bug reports and feature requests
-- **Discussions**: Community discussion and questions
-- **Discord**: Real-time chat and support
-- **Email**: support@warrantychain.com
 
 ### Troubleshooting
 
@@ -590,9 +567,3 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 - **React Team**: Frontend framework
 - **Hardhat Team**: Smart contract development tools
 - **Open Source Community**: Various libraries and tools
-
----
-
-**Built with ❤️ by the WarrantyChain Team**
-
-*"Securing warranties for a decentralized future"*
