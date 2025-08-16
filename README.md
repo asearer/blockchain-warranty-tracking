@@ -306,54 +306,99 @@ python -m flask run
 
 ## 🧪 Testing
 
-### Smart Contract Tests
+### Comprehensive Test Suite Structure
 
+WarrantyChain includes a robust, production-grade test suite covering all major components and edge cases:
+
+- **Smart Contract Tests:**
+  - Location: `contracts/test/`
+    - Main: `WarrantyRegistry.test.js`
+    - Integration: `test/integration/backend_contract.integration.test.js`
+  - Coverage: Registration, transfer, viewing, access control, public mappings, gas usage, and edge cases (e.g., max uint256, zero address, duplicate registration, empty metadata, etc.)
+
+- **Backend API Tests:**
+  - Location: `backend/src/test/`
+    - Main: `warranty.api.test.js`
+  - Coverage: All API endpoints, malformed input, missing/invalid fields, duplicate registration, file upload, contract integration, and error scenarios.
+
+- **Frontend Integration & Component Tests:**
+  - Location: `frontend/src/test/`
+    - Main: `warranty.integration.test.js`
+  - Coverage: Registration, viewing, transfer, dashboard, error boundaries, network failures, ambiguous/missing data, wallet connect/disconnect, and UI edge cases.
+
+- **AI/ML Receipt Extraction Tests:**
+  - Location: `ai/tests/`
+    - Main: `receipt_extractor.test.py`
+  - Coverage: OCR/NLP pipeline, ambiguous/garbage input, missing fields, duplicate/ambiguous data, unreadable images, PDF input, non-English text, and comprehensive extraction logic.
+
+### Edge Case Coverage
+
+All test suites explicitly cover edge cases, including but not limited to:
+- Malformed or missing input
+- Network/API failures and timeouts
+- Ambiguous or conflicting data
+- Duplicate and partial data
+- Maximum/minimum values (e.g., uint256, empty/long strings)
+- Permission and access control violations
+- Error boundaries and UI/UX fallback states
+
+### Test Dependencies
+
+- **Backend/Contracts/Frontend:**
+  - Node.js 18+, npm 8+, Hardhat, Jest, Supertest, @testing-library/react, msw, wagmi, ethers, chai, etc.
+  - See each component's `package.json` for details.
+
+- **AI/ML Component:**
+  - Python 3.8+, pip
+  - Key packages: Pillow, pytesseract, spacy, flask, pandas, numpy, pytest, pytest-cov, black, flake8, mypy, and more.
+  - Full list: `ai/requirements.txt`
+  - Additional: `python -m spacy download en_core_web_sm`
+
+### Running Tests
+
+**Smart Contracts:**
 ```bash
 cd contracts
 npm test
 ```
 
-Test coverage includes:
-- Warranty registration
-- Ownership transfers
-- Access control
-- Edge cases and error conditions
-
-### Backend Tests
-
+**Backend:**
 ```bash
 cd backend
 npm test
 ```
 
-Test coverage includes:
-- API endpoints
-- Smart contract integration
-- File upload handling
-- Error scenarios
-
-### Frontend Tests
-
+**Frontend:**
 ```bash
 cd frontend
 npm test
 ```
 
-Test coverage includes:
-- Component rendering
-- User interactions
-- Web3 integration
-- Responsive design
-
-### Integration Tests
-
+**AI/ML Component:**
 ```bash
-# Run all tests
-npm run test:all
+cd ai
+pytest
+```
 
-# Run with coverage
+**Integration (Backend <-> Contract):**
+```bash
+cd contracts/test/integration
+# Ensure Hardhat node and backend API are running/configured as per test file comments
+npm run test
+```
+
+**All Tests (if supported by your setup):**
+```bash
+npm run test:all
 npm run test:coverage
 ```
+
+### Ongoing Maintenance
+
+- Keep all test suites and dependencies up to date as the application evolves.
+- Update this README and relevant documentation whenever test structure or coverage changes.
+- Ensure all required dependencies are installed for full test coverage (see above).
+
 
 ## 🚀 Deployment
 

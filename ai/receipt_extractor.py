@@ -25,6 +25,7 @@ from datetime import datetime, timedelta
 from typing import Dict, List, Optional, Any
 
 try:
+    # NOTE: The following imports require Pillow, pytesseract, dateutil, and spacy to be installed in your environment.
     from PIL import Image, ImageEnhance, ImageFilter
     import pytesseract
     from dateutil import parser as date_parser
@@ -33,6 +34,7 @@ except ImportError as e:
     print(f"Missing required dependencies: {e}")
     print("Install with: pip install pillow pytesseract python-dateutil spacy")
     print("Also download spaCy model: python -m spacy download en_core_web_sm")
+    # If running in an environment without these, tests and OCR will not work.
     import sys
     sys.exit(1)
 
