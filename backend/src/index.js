@@ -52,7 +52,7 @@ const storage = multer.diskStorage({
 });
 
 const upload = multer({
-  storage: storage,
+  storage,
   limits: {
     fileSize: 10 * 1024 * 1024, // 10MB limit
   },
@@ -498,11 +498,13 @@ process.on("SIGINT", () => {
 });
 
 // Start server
-app.listen(PORT, () => {
-  console.log(`Warranty tracking backend running on port ${PORT}`);
-  console.log(`Contract address: ${CONTRACT_ADDRESS}`);
-  console.log(`Wallet address: ${wallet.address}`);
-  console.log(`Provider: ${PROVIDER_URL}`);
-});
+if (require.main === module) {
+  app.listen(PORT, () => {
+    console.log(`Warranty tracking backend running on port ${PORT}`);
+    console.log(`Contract address: ${CONTRACT_ADDRESS}`);
+    console.log(`Wallet address: ${wallet.address}`);
+    console.log(`Provider: ${PROVIDER_URL}`);
+  });
+}
 
 module.exports = app;

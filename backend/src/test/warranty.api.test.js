@@ -1,4 +1,4 @@
-/blockchain_warranty_tracking/backend/src/test/warranty.api.test.js
+
 /**
  * Comprehensive API tests for WarrantyChain backend
  * Covers: /api/register, /api/transfer, /api/warranty/:id, /api/warranties/owner/:address, /api/contract-info, /api/health
@@ -20,7 +20,7 @@ const TEST_START_TIMESTAMP = Math.floor(Date.now() / 1000);
 const TEST_END_TIMESTAMP = TEST_START_TIMESTAMP + 365 * 24 * 60 * 60;
 
 let warrantyId;
-let transactionHash;
+
 
 describe("WarrantyChain Backend API", () => {
   describe("GET /api/health", () => {
@@ -95,7 +95,6 @@ describe("WarrantyChain Backend API", () => {
       expect(res.body.metadata.manufacturer).toBe(TEST_MANUFACTURER);
 
       warrantyId = res.body.warrantyId;
-      transactionHash = res.body.transactionHash;
     });
 
     it("should reject duplicate warranty registration", async () => {

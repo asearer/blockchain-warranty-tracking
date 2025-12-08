@@ -31,7 +31,7 @@ let deployer, user1, user2;
 let warrantyId;
 let startTimestamp, endTimestamp;
 
-beforeAll(async () => {
+before(async function () {
   // 1. Start Hardhat node (if not already running)
   let nodeRunning = false;
   try {
@@ -87,24 +87,24 @@ beforeAll(async () => {
   await new Promise((resolve) => setTimeout(resolve, 4000));
 }, 60000);
 
-afterAll(() => {
+after(() => {
   if (backendProcess && backendProcess.pid) {
     try {
       process.kill(-backendProcess.pid, "SIGTERM");
-    } catch {}
+    } catch { }
   }
   // Optionally: kill hardhat node if started here
 });
 
 describe("Backend <-> Contract Integration", () => {
-  test("Health check returns contract and wallet info", async () => {
+  it("Health check returns contract and wallet info", async () => {
     const res = await request(API_BASE).get("/health").expect(200);
     expect(res.body.status).toBe("healthy");
     expect(res.body.contract.toLowerCase()).toBe(contractAddress.toLowerCase());
     expect(res.body.wallet).toBeDefined();
   });
 
-  test("Register warranty via API and verify on contract", async () => {
+  it("Register warranty via API and verify on contract", async () => {
     startTimestamp = Math.floor(Date.now() / 1000);
     endTimestamp = startTimestamp + 365 * 24 * 60 * 60;
     const serial = "INTEGRATION123";
@@ -141,7 +141,7 @@ describe("Backend <-> Contract Integration", () => {
     expect(warranty.metadataURI).toBe(res.body.metadataURI);
   });
 
-  test("Retrieve warranty info via API", async () => {
+  it("Retrieve warranty info via API", async () => {
     const res = await request(API_BASE)
       .get(`/warranty/${warrantyId}`)
       .expect(200);
@@ -154,7 +154,7 @@ describe("Backend <-> Contract Integration", () => {
     expect(res.body.metadataURI).toBeDefined();
   });
 
-  test("Transfer warranty via API and verify new owner", async () => {
+  it("Transfer warranty via API and verify new owner", async () => {
     // Transfer warranty from user1 to user2
     // For this test, we need user1's private key (simulate real transfer)
     // We'll use deployer for simplicity, as backend is using deployer key
@@ -180,7 +180,7 @@ describe("Backend <-> Contract Integration", () => {
     expect(warranty.owner.toLowerCase()).toBe(user2.address.toLowerCase());
   });
 
-  test("Reject duplicate warranty registration", async () => {
+  it("Reject duplicate warranty registration", async () => {
     const res = await request(API_BASE)
       .post("/register")
       .field("serial", "INTEGRATION123")
@@ -194,12 +194,12 @@ describe("Backend <-> Contract Integration", () => {
     expect(res.body.error).toMatch(/already registered/i);
   });
 
-  test("Return 404 for non-existent warranty", async () => {
+  it("Return 404 for non-existent warranty", async () => {
     const fakeId = "0x" + "0".repeat(64);
     await request(API_BASE).get(`/warranty/${fakeId}`).expect(404);
   });
 
-  test("Reject transfer by non-owner", async () => {
+  it("Reject transfer by non-owner", async () => {
     // Try to transfer with wrong private key (user1, but owner is user2)
     const res = await request(API_BASE)
       .post("/transfer")

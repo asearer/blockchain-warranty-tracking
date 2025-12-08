@@ -1,4 +1,4 @@
-/blockchain_warranty_tracking/frontend/src/test/warranty.integration.test.js
+
 /**
  * WarrantyChain Frontend Integration & Component Tests
  * Covers: Registration, Viewing, Transfer, Dashboard, and Error Handling
@@ -164,7 +164,7 @@ describe("WarrantyChain Frontend Integration", () => {
   test("registers a new warranty (happy path)", async () => {
     renderWithProviders(<App />);
     fireEvent.click(screen.getByText(/Register Warranty/i));
-    await waitFor(() => expect(screen.getByText(/Register Your Warranty/i)).toBeInTheDocument());
+    await screen.findByText(/Register Your Warranty/i);
 
     // Fill form fields (simulate user input)
     fireEvent.change(screen.getByLabelText(/Serial Number/i), { target: { value: "ABC123456" } });
@@ -182,9 +182,7 @@ describe("WarrantyChain Frontend Integration", () => {
     fireEvent.click(screen.getByRole("button", { name: /Register Warranty/i }));
 
     // Wait for success toast or confirmation
-    await waitFor(() =>
-      expect(screen.getByText(/Warranty registered successfully/i)).toBeInTheDocument()
-    );
+    await screen.findByText(/Warranty registered successfully/i);
     // Should redirect or show warranty details
     expect(screen.getByText(/MacBook Pro 16/i)).toBeInTheDocument();
     expect(screen.getByText(/Apple/i)).toBeInTheDocument();
@@ -195,7 +193,7 @@ describe("WarrantyChain Frontend Integration", () => {
     renderWithProviders(<App />);
     // Navigate directly to warranty details page
     window.history.pushState({}, "Warranty Details", `/warranty/${mockWarrantyId}`);
-    await waitFor(() => expect(screen.getByText(/Warranty Details/i)).toBeInTheDocument());
+    await screen.findByText(/Warranty Details/i);
     expect(screen.getByText(/MacBook Pro 16/i)).toBeInTheDocument();
     expect(screen.getByText(/Apple/i)).toBeInTheDocument();
     expect(screen.getByText(/Active/i)).toBeInTheDocument();
@@ -205,7 +203,7 @@ describe("WarrantyChain Frontend Integration", () => {
   test("transfers warranty ownership", async () => {
     renderWithProviders(<App />);
     fireEvent.click(screen.getByText(/Transfer Warranty/i));
-    await waitFor(() => expect(screen.getByText(/Transfer Warranty Ownership/i)).toBeInTheDocument());
+    await screen.findByText(/Transfer Warranty Ownership/i);
 
     // Fill in warranty ID and new owner address
     fireEvent.change(screen.getByLabelText(/Warranty ID/i), { target: { value: mockWarrantyId } });
@@ -213,16 +211,14 @@ describe("WarrantyChain Frontend Integration", () => {
 
     fireEvent.click(screen.getByRole("button", { name: /Transfer/i }));
 
-    await waitFor(() =>
-      expect(screen.getByText(/Warranty transferred successfully/i)).toBeInTheDocument()
-    );
+    await screen.findByText(/Warranty transferred successfully/i);
     expect(screen.getByText(new RegExp(mockNewOwner.slice(0, 8), "i"))).toBeInTheDocument();
   });
 
   test("shows user's warranties in dashboard", async () => {
     renderWithProviders(<App />);
     fireEvent.click(screen.getByText(/My Warranties/i));
-    await waitFor(() => expect(screen.getByText(/Your Warranties/i)).toBeInTheDocument());
+    await screen.findByText(/Your Warranties/i);
     expect(screen.getByText(/MacBook Pro 16/i)).toBeInTheDocument();
     expect(screen.getByText(/Active/i)).toBeInTheDocument();
   });
@@ -230,7 +226,7 @@ describe("WarrantyChain Frontend Integration", () => {
   test("handles warranty not found error", async () => {
     renderWithProviders(<App />);
     window.history.pushState({}, "Warranty Details", `/warranty/0xnotfound`);
-    await waitFor(() => expect(screen.getByText(/Warranty Not Found/i)).toBeInTheDocument());
+    await screen.findByText(/Warranty Not Found/i);
     expect(screen.getByText(/could not find/i)).toBeInTheDocument();
   });
 
@@ -242,14 +238,14 @@ describe("WarrantyChain Frontend Integration", () => {
     );
     renderWithProviders(<App />);
     window.history.pushState({}, "Warranty Details", `/warranty/${mockWarrantyId}`);
-    await waitFor(() => expect(screen.getByText(/Error/i)).toBeInTheDocument());
+    await screen.findByText(/Error/i);
     expect(screen.getByText(/Internal server error/i)).toBeInTheDocument();
   });
 
   test("shows contract info in dashboard", async () => {
     renderWithProviders(<App />);
     fireEvent.click(screen.getByText(/Dashboard/i));
-    await waitFor(() => expect(screen.getByText(/Contract Information/i)).toBeInTheDocument());
+    await screen.findByText(/Contract Information/i);
     expect(screen.getByText(/polygonMumbai/i)).toBeInTheDocument();
     expect(screen.getByText(/0x1234567890123456789012345678901234567890/i)).toBeInTheDocument();
   });
@@ -259,14 +255,14 @@ describe("WarrantyChain Frontend Integration", () => {
     // Simulate wallet connect button
     const connectBtn = screen.getAllByRole("button", { name: /Connect/i })[0];
     fireEvent.click(connectBtn);
-    await waitFor(() => expect(screen.getByText(/Wallet connected successfully/i)).toBeInTheDocument());
+    await screen.findByText(/Wallet connected successfully/i);
     // Should show wallet address
     expect(screen.getByText(new RegExp(mockOwner.slice(0, 6), "i"))).toBeInTheDocument();
 
     // Disconnect
     const disconnectBtn = screen.getByRole("button", { name: /Disconnect Wallet/i });
     fireEvent.click(disconnectBtn);
-    await waitFor(() => expect(screen.getByText(/Wallet disconnected/i)).toBeInTheDocument());
+    await screen.findByText(/Wallet disconnected/i);
   });
 
   test("renders 404 page for unknown route", () => {
@@ -282,7 +278,7 @@ describe("WarrantyChain Frontend Edge Cases & Error Boundaries", () => {
     fireEvent.click(screen.getByText(/My Warranties/i));
     // Should show loading spinner or skeleton
     expect(screen.getByTestId("loading-spinner") || screen.getByText(/Loading/i)).toBeTruthy();
-    await waitFor(() => expect(screen.getByText(/Your Warranties/i)).toBeInTheDocument());
+    await screen.findByText(/Your Warranties/i);
   });
 
   test("handles wallet disconnect gracefully", async () => {
@@ -290,11 +286,11 @@ describe("WarrantyChain Frontend Edge Cases & Error Boundaries", () => {
     // Simulate wallet connect
     const connectBtn = screen.getAllByRole("button", { name: /Connect/i })[0];
     fireEvent.click(connectBtn);
-    await waitFor(() => expect(screen.getByText(/Wallet connected successfully/i)).toBeInTheDocument());
+    await screen.findByText(/Wallet connected successfully/i);
     // Disconnect
     const disconnectBtn = screen.getByRole("button", { name: /Disconnect Wallet/i });
     fireEvent.click(disconnectBtn);
-    await waitFor(() => expect(screen.getByText(/Wallet disconnected/i)).toBeInTheDocument());
+    await screen.findByText(/Wallet disconnected/i);
     // Should prompt to connect again
     expect(screen.getAllByRole("button", { name: /Connect/i }).length).toBeGreaterThan(0);
   });
@@ -342,7 +338,7 @@ describe("WarrantyChain Frontend Edge Cases & Error Boundaries", () => {
     );
     renderWithProviders(<App />);
     fireEvent.click(screen.getByText(/My Warranties/i));
-    await waitFor(() => expect(screen.getByText(/No warranties found|No data/i)).toBeInTheDocument());
+    await screen.findByText(/No warranties found|No data/i);
   });
 
   test("handles network timeout or slow API", async () => {
@@ -355,32 +351,28 @@ describe("WarrantyChain Frontend Edge Cases & Error Boundaries", () => {
     window.history.pushState({}, "Warranty Details", `/warranty/${mockWarrantyId}`);
     // Should show loading spinner during delay
     expect(screen.getByTestId("loading-spinner") || screen.getByText(/Loading/i)).toBeTruthy();
-    await waitFor(() => expect(screen.getByText(/Warranty Details/i)).toBeInTheDocument(), { timeout: 3000 });
+    await screen.findByText(/Warranty Details/i, { timeout: 3000 });
   });
 
   test("handles file upload errors (unsupported type)", async () => {
     renderWithProviders(<App />);
     fireEvent.click(screen.getByText(/Register Warranty/i));
-    await waitFor(() => expect(screen.getByText(/Register Your Warranty/i)).toBeInTheDocument());
+    await screen.findByText(/Register Your Warranty/i);
     const file = new File(["dummy"], "receipt.exe", { type: "application/x-msdownload" });
     const fileInput = screen.getByLabelText(/Upload Receipt/i);
     fireEvent.change(fileInput, { target: { files: [file] } });
     fireEvent.click(screen.getByRole("button", { name: /Register Warranty/i }));
-    await waitFor(() =>
-      expect(screen.getByText(/Only images and PDFs are allowed|unsupported file/i)).toBeInTheDocument()
-    );
+    await screen.findByText(/Only images and PDFs are allowed|unsupported file/i);
   });
 
   test("handles large file upload error", async () => {
     renderWithProviders(<App />);
     fireEvent.click(screen.getByText(/Register Warranty/i));
-    await waitFor(() => expect(screen.getByText(/Register Your Warranty/i)).toBeInTheDocument());
+    await screen.findByText(/Register Your Warranty/i);
     const largeFile = new File([new ArrayBuffer(11 * 1024 * 1024)], "large.jpg", { type: "image/jpeg" });
     const fileInput = screen.getByLabelText(/Upload Receipt/i);
     fireEvent.change(fileInput, { target: { files: [largeFile] } });
     fireEvent.click(screen.getByRole("button", { name: /Register Warranty/i }));
-    await waitFor(() =>
-      expect(screen.getByText(/File too large|Maximum size/i)).toBeInTheDocument()
-    );
+    await screen.findByText(/File too large|Maximum size/i);
   });
 });
